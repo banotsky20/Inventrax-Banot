@@ -1,0 +1,5 @@
+{
+  "name": "Inventrax",
+  "description": "A web app for a manufacturing company to manage inventory, production, and outbound shipments with full traceability.",
+  "requestFramePermissions": []
+}

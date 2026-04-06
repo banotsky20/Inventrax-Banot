@@ -1,0 +1,101 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function getUserData() {
+      let path = /databases/$(database)/documents/users/$(request.auth.uid);
+      return exists(path) ? get(path).data : null;
+    }
+
+    function hasRole(role) {
+      let data = getUserData();
+      return isAuthenticated() && data != null && data.role == role;
+    }
+
+    function isAdmin() {
+      if (!isAuthenticated()) return false;
+      let data = getUserData();
+      let isHardcodedAdmin = request.auth.token.email == "aristoteldiokno@gmail.com" || 
+                             request.auth.token.email == "denmarkmarquez4@gmail.com";
+      return isHardcodedAdmin || (data != null && data.role == 'admin');
+    }
+
+    function isCOO() {
+      return hasRole('COO');
+    }
+
+    function isInventoryManager() {
+      return hasRole('Inventory Manager');
+    }
+
+    function isProductionLead() {
+      return hasRole('Production Lead');
+    }
+
+    function isShipper() {
+      return hasRole('Shipper');
+    }
+
+    function isStaff() {
+      let data = getUserData();
+      return isAuthenticated() && data != null && data.role in ['admin', 'staff', 'COO', 'Inventory Manager', 'Production Lead', 'Shipper'];
+    }
+
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin() || isCOO());
+      allow write: if isAdmin();
+      
+      match /{allPaths=**} {
+        allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin() || isCOO());
+        allow write: if isAdmin();
+      }
+    }
+    
+    match /raw_materials/{document=**} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin() || isCOO() || isInventoryManager();
+    }
+    
+    match /finished_products/{document=**} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin() || isCOO() || isInventoryManager();
+    }
+    
+    match /production_logs/{document=**} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin() || isCOO() || isProductionLead();
+    }
+    
+    match /outbound_logs_raw/{document=**} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin() || isCOO() || isShipper();
+    }
+    
+    match /outbound_logs_finished/{document=**} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin() || isCOO() || isShipper();
+    }
+    
+    match /inbound_logs/{document=**} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin() || isCOO() || isInventoryManager();
+    }
+    
+    match /audit_logs/{document=**} {
+      allow read: if isAdmin() || isCOO();
+      allow create: if isAuthenticated() && 
+                      request.resource.data.user_id == request.auth.uid &&
+                      request.resource.data.timestamp == request.time;
+      allow update, delete: if isAdmin();
+    }
+    
+    match /alerts/{document=**} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "entities": {
+    "RawMaterial": {
+      "title": "Raw Material",
+      "description": "Inventory of raw materials",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "quantity", "unit", "created_at", "updated_at"]
+    },
+    "FinishedProduct": {
+      "title": "Finished Product",
+      "description": "Inventory of finished products and their BOM",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "bom": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "raw_id": { "type": "string" },
+              "qty": { "type": "number" }
+            },
+            "required": ["raw_id", "qty"]
+          }
+        },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "bom", "quantity", "unit", "created_at", "updated_at"]
+    },
+    "ProductionLog": {
+      "title": "Production Log",
+      "description": "Log of finished products produced",
+      "type": "object",
+      "properties": {
+        "finished_product_id": { "type": "string" },
+        "raw_materials_used": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "raw_id": { "type": "string" },
+              "qty": { "type": "number" }
+            },
+            "required": ["raw_id", "qty"]
+          }
+        },
+        "quantity_produced": { "type": "number" },
+        "produced_by": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["finished_product_id", "raw_materials_used", "quantity_produced", "produced_by", "timestamp"]
+    },
+    "OutboundLogRaw": {
+      "title": "Outbound Log Raw",
+      "description": "Log of raw materials shipped out",
+      "type": "object",
+      "properties": {
+        "raw_material_id": { "type": "string" },
+        "quantity": { "type": "number" },
+        "destination": { "type": "string" },
+        "shipped_by": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["raw_material_id", "quantity", "destination", "shipped_by", "timestamp"]
+    },
+    "OutboundLogFinished": {
+      "title": "Outbound Log Finished",
+      "description": "Log of finished products shipped out",
+      "type": "object",
+      "properties": {
+        "finished_product_id": { "type": "string" },
+        "quantity": { "type": "number" },
+        "destination": { "type": "string" },
+        "shipped_by": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["finished_product_id", "quantity", "destination", "shipped_by", "timestamp"]
+    },
+    "InboundLog": {
+      "title": "Inbound Log",
+      "description": "Log of raw materials received",
+      "type": "object",
+      "properties": {
+        "raw_material_id": { "type": "string" },
+        "quantity": { "type": "number" },
+        "supplier": { "type": "string" },
+        "expiration_date": { "type": "string", "format": "date" },
+        "received_by": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["raw_material_id", "quantity", "supplier", "received_by", "timestamp"]
+    },
+    "AuditLog": {
+      "title": "Audit Log",
+      "description": "Unified audit log for full traceability",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string" },
+        "entity_type": { "type": "string" },
+        "entity_id": { "type": "string" },
+        "entity_name": { "type": "string" },
+        "details": { "type": "string" },
+        "user_id": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["action", "entity_type", "entity_id", "entity_name", "user_id", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/raw_materials/{id}": {
+      "schema": { "$ref": "#/entities/RawMaterial" },
+      "description": "Raw materials inventory"
+    },
+    "/finished_products/{id}": {
+      "schema": { "$ref": "#/entities/FinishedProduct" },
+      "description": "Finished products inventory"
+    },
+    "/production_logs/{id}": {
+      "schema": { "$ref": "#/entities/ProductionLog" },
+      "description": "Production logs"
+    },
+    "/outbound_logs_raw/{id}": {
+      "schema": { "$ref": "#/entities/OutboundLogRaw" },
+      "description": "Outbound logs for raw materials"
+    },
+    "/outbound_logs_finished/{id}": {
+      "schema": { "$ref": "#/entities/OutboundLogFinished" },
+      "description": "Outbound logs for finished products"
+    },
+    "/inbound_logs/{id}": {
+      "schema": { "$ref": "#/entities/InboundLog" },
+      "description": "Inbound logs for raw materials"
+    },
+    "/audit_logs/{id}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Unified audit logs for full traceability"
+    }
+  }
+}
