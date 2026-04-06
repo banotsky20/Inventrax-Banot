@@ -328,20 +328,19 @@ export default function Outbound() {
               <tr>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider hidden sm:table-cell">Date</th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider hidden md:table-cell">Type</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Item</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Item / Destination</th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Qty</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider hidden sm:table-cell">Destination</th>
                 <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
               {loading ? (
-                <tr><td colSpan={6} className="px-6 py-4 text-center text-gray-500">Loading...</td></tr>
+                <tr><td colSpan={5} className="px-6 py-4 text-center text-gray-500">Loading...</td></tr>
               ) : logs.length === 0 ? (
-                <tr><td colSpan={6} className="px-6 py-4 text-center text-gray-500">No shipments found.</td></tr>
+                <tr><td colSpan={5} className="px-6 py-4 text-center text-gray-500">No shipments found.</td></tr>
               ) : (
                 logs.map((log) => (
-                  <tr key={log.id}>
+                  <tr key={log.id} className="hover:bg-gray-50 transition-colors">
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 hidden sm:table-cell">
                       {log.timestamp ? new Date(log.timestamp.toDate()).toLocaleString() : 'Pending...'}
                     </td>
@@ -351,28 +350,31 @@ export default function Outbound() {
                       </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                      {log.item_name || 'Unknown Item'}
-                      <div className="sm:hidden mt-1 text-xs text-gray-500">
+                      <div className="font-bold">{log.item_name || 'Unknown Item'}</div>
+                      <div className="text-xs text-gray-500 mt-0.5 sm:hidden">
                         {log.timestamp ? new Date(log.timestamp.toDate()).toLocaleDateString() : 'Pending...'}
                       </div>
-                      <div className="md:hidden mt-1">
-                        <span className={`px-2 inline-flex text-[10px] leading-4 font-semibold rounded-full ${log.type === 'finished' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}`}>
+                      <div className="mt-1 flex flex-wrap gap-1">
+                        <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-semibold md:hidden ${log.type === 'finished' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}`}>
                           {log.type === 'finished' ? 'Finished' : 'Raw'}
                         </span>
+                        <span className="bg-gray-100 px-1.5 py-0.5 rounded text-[10px] text-gray-600 sm:hidden">
+                          To: {log.destination}
+                        </span>
+                      </div>
+                      <div className="hidden sm:block text-xs text-gray-500 mt-1">
+                        To: {log.destination}
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-semibold text-red-600">
                       -{log.quantity}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 hidden sm:table-cell">
-                      {log.destination}
-                    </td>
                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                      <div className="flex items-center justify-end space-x-3">
+                      <div className="flex items-center justify-end space-x-1 sm:space-x-3">
                         {log.status !== 'voided' && (userRole === 'admin' || userRole === 'COO' || log.shipped_by === currentUser?.uid) && (
                           <button
                             onClick={() => handleVoidAction(log.id, log.type === 'finished' ? 'outbound_logs_finished' : 'outbound_logs_raw', log.shipped_by)}
-                            className="text-red-600 hover:text-red-900 p-2"
+                            className="text-red-600 hover:text-red-900 p-2 rounded-full hover:bg-red-50 transition-colors"
                             title="Void"
                           >
                             <XCircle className="w-5 h-5" />
@@ -380,7 +382,7 @@ export default function Outbound() {
                         )}
                         <button
                           onClick={() => { setLogToDelete(log); setShowDeleteModal(true); }}
-                          className="text-red-600 hover:text-red-900 p-2"
+                          className="text-red-600 hover:text-red-900 p-2 rounded-full hover:bg-red-50 transition-colors"
                           title="Delete Log & Revert Stock"
                         >
                           <Trash2 className="w-5 h-5" />

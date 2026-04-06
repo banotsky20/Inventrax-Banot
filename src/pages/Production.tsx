@@ -505,15 +505,17 @@ export default function Production() {
                 <tr><td colSpan={5} className="px-6 py-4 text-center text-gray-500">No production logs found.</td></tr>
               ) : (
                 logs.map((log) => (
-                  <tr key={log.id}>
+                  <tr key={log.id} className="hover:bg-gray-50 transition-colors">
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 hidden sm:table-cell">
                       {log.timestamp ? new Date(log.timestamp.toDate()).toLocaleString() : 'Pending...'}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                      <div>{log.product_name || 'Unknown Product'}</div>
-                      <div className="text-xs text-gray-500 font-mono">{log.batch_sku || 'No SKU'}</div>
-                      <div className="sm:hidden mt-1 text-xs text-gray-500">
-                        {log.timestamp ? new Date(log.timestamp.toDate()).toLocaleDateString() : 'Pending...'}
+                      <div className="font-bold">{log.product_name || 'Unknown Product'}</div>
+                      <div className="text-xs text-gray-500 font-mono mt-0.5">{log.batch_sku || 'No SKU'}</div>
+                      <div className="sm:hidden mt-1 text-xs text-gray-500 flex items-center">
+                        <span className="bg-gray-100 px-1.5 py-0.5 rounded text-[10px]">
+                          {log.timestamp ? new Date(log.timestamp.toDate()).toLocaleDateString() : 'Pending...'}
+                        </span>
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-semibold text-green-600">
@@ -536,11 +538,11 @@ export default function Production() {
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                      <div className="flex items-center justify-end space-x-3">
+                      <div className="flex items-center justify-end space-x-1 sm:space-x-3">
                         {log.status !== 'voided' && (userRole === 'admin' || userRole === 'COO' || log.produced_by === currentUser?.uid) && (
                           <button
                             onClick={() => handleVoidAction(log.id, 'production_logs', log.produced_by)}
-                            className="text-red-600 hover:text-red-900 p-2"
+                            className="text-red-600 hover:text-red-900 p-2 rounded-full hover:bg-red-50 transition-colors"
                             title="Void"
                           >
                             <XCircle className="w-5 h-5" />
@@ -548,14 +550,14 @@ export default function Production() {
                         )}
                         <button
                           onClick={() => confirmEdit(log)}
-                          className="text-gray-600 hover:text-gray-900 p-2"
+                          className="text-gray-600 hover:text-gray-900 p-2 rounded-full hover:bg-gray-50 transition-colors"
                           title="Edit"
                         >
                           <Edit2 className="w-5 h-5" />
                         </button>
                         <button
                           onClick={() => confirmDelete(log)}
-                          className="text-red-600 hover:text-red-900 p-2"
+                          className="text-red-600 hover:text-red-900 p-2 rounded-full hover:bg-red-50 transition-colors"
                           title="Delete"
                         >
                           <Trash2 className="w-5 h-5" />

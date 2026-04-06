@@ -207,39 +207,36 @@ export default function FinishedProducts() {
                 <tr><td colSpan={5} className="px-6 py-4 text-center text-gray-500">No finished products found.</td></tr>
               ) : (
                 products.map((product) => (
-                  <tr key={product.id}>
+                  <tr key={product.id} className="hover:bg-gray-50 transition-colors">
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                      <div>{product.name}</div>
-                      <div className="text-xs text-gray-500 font-mono">{product.sku || 'No SKU'}</div>
-                      <div className="sm:hidden mt-1 text-xs text-gray-500">
-                        {product.category || 'N/A'}
+                      <div className="font-bold">{product.name}</div>
+                      <div className="text-xs text-gray-500 font-mono mt-0.5">{product.sku || 'No SKU'}</div>
+                      <div className="sm:hidden mt-1 flex flex-wrap gap-1">
+                        <span className="px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-600 text-[10px]">
+                          {product.category || 'N/A'}
+                        </span>
+                        <span className="px-1.5 py-0.5 rounded-full bg-blue-50 text-blue-600 text-[10px]">
+                          {product.bom?.length || 0} BOM
+                        </span>
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 hidden sm:table-cell">{product.category || 'N/A'}</td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-semibold">
-                      {product.quantity} {product.unit}
+                      <span className={product.quantity <= 5 ? 'text-red-600' : ''}>
+                        {product.quantity} {product.unit}
+                      </span>
                     </td>
                     <td className="px-6 py-4 text-sm text-gray-500 hidden md:table-cell">
                       {product.bom?.length || 0} materials
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                      <div className="flex items-center justify-end space-x-3">
+                      <div className="flex items-center justify-end space-x-1 sm:space-x-3">
                         <button
                           onClick={() => {
                             setSelectedProduct(product);
                             setShowBatchesModal(true);
                           }}
-                          className="text-blue-600 hover:text-blue-900 p-2"
-                          title="View Batches"
-                        >
-                          <Package className="w-5 h-5" />
-                        </button>
-                        <button
-                          onClick={() => {
-                            setSelectedProduct(product);
-                            setShowBatchesModal(true);
-                          }}
-                          className="text-blue-600 hover:text-blue-900 p-2"
+                          className="text-blue-600 hover:text-blue-900 p-2 rounded-full hover:bg-blue-50 transition-colors"
                           title="View Batches"
                         >
                           <Package className="w-5 h-5" />
@@ -249,7 +246,7 @@ export default function FinishedProducts() {
                             setSelectedProduct(product);
                             setShowRestockModal(true);
                           }}
-                          className="text-green-600 hover:text-green-900 p-2"
+                          className="text-green-600 hover:text-green-900 p-2 rounded-full hover:bg-green-50 transition-colors"
                           title="Restock"
                         >
                           <PackagePlus className="w-5 h-5" />
@@ -260,7 +257,7 @@ export default function FinishedProducts() {
                             setBomItems(product.bom || []);
                             setShowEditModal(true);
                           }}
-                          className="text-gray-600 hover:text-gray-900 p-2"
+                          className="text-gray-600 hover:text-gray-900 p-2 rounded-full hover:bg-gray-50 transition-colors"
                           title="Edit"
                         >
                           <Edit2 className="w-5 h-5" />
@@ -268,7 +265,7 @@ export default function FinishedProducts() {
                         {userRole === 'admin' && (
                           <button
                             onClick={() => confirmDelete(product)}
-                            className="text-red-600 hover:text-red-900 p-2"
+                            className="text-red-600 hover:text-red-900 p-2 rounded-full hover:bg-red-50 transition-colors"
                             title="Delete"
                           >
                             <Trash2 className="w-5 h-5" />

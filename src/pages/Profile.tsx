@@ -146,48 +146,48 @@ export default function Profile() {
         </motion.div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
         {/* Left Column: Profile Summary */}
         <div className="lg:col-span-1 space-y-6">
           <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 text-center">
             <div className="relative inline-block">
-              <div className="w-32 h-32 rounded-full overflow-hidden bg-gray-100 border-4 border-white shadow-lg mx-auto mb-4 flex items-center justify-center">
+              <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden bg-gray-100 border-4 border-white shadow-lg mx-auto mb-4 flex items-center justify-center">
                 {photoURL ? (
                   <img src={photoURL} alt="Profile" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
                 ) : (
-                  <UserCircle className="w-20 h-20 text-gray-300" />
+                  <UserCircle className="w-16 h-16 sm:w-20 sm:h-20 text-gray-300" />
                 )}
               </div>
-              <label className="absolute bottom-4 right-0 bg-red-600 text-white p-2 rounded-full cursor-pointer shadow-lg hover:bg-red-700 transition-colors">
+              <label className="absolute bottom-2 right-0 bg-red-600 text-white p-2 rounded-full cursor-pointer shadow-lg hover:bg-red-700 transition-colors">
                 <Camera className="w-4 h-4" />
                 <input type="file" className="hidden" accept="image/*" onChange={handleImageUpload} />
               </label>
             </div>
-            <h2 className="text-xl font-bold text-gray-900">{displayName || 'User'}</h2>
-            <p className="text-sm text-gray-500 mb-4">{currentUser?.email}</p>
+            <h2 className="text-xl font-bold text-gray-900 truncate px-2">{displayName || 'User'}</h2>
+            <p className="text-sm text-gray-500 mb-4 truncate px-2">{currentUser?.email}</p>
             <div className="inline-flex items-center px-3 py-1 rounded-full bg-red-50 text-red-700 text-xs font-bold uppercase tracking-wider">
               <Shield className="w-3 h-3 mr-1" />
               {role}
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 hidden sm:block">
             <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wider mb-4">Account Info</h3>
             <div className="space-y-4">
               <div className="flex items-center text-sm">
-                <Mail className="w-4 h-4 text-gray-400 mr-3" />
-                <span className="text-gray-600">{currentUser?.email}</span>
+                <Mail className="w-4 h-4 text-gray-400 mr-3 shrink-0" />
+                <span className="text-gray-600 truncate">{currentUser?.email}</span>
               </div>
               <div className="flex items-center text-sm">
-                <Phone className="w-4 h-4 text-gray-400 mr-3" />
-                <span className="text-gray-600">{phoneNumber || 'No phone added'}</span>
+                <Phone className="w-4 h-4 text-gray-400 mr-3 shrink-0" />
+                <span className="text-gray-600 truncate">{phoneNumber || 'No phone added'}</span>
               </div>
             </div>
           </div>
         </div>
 
         {/* Right Column: Forms */}
-        <div className="lg:col-span-2 space-y-8">
+        <div className="lg:col-span-2 space-y-6 md:space-y-8">
           {/* Basic Info Form */}
           <section className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
             <div className="px-6 py-4 border-b border-gray-50 bg-gray-50/50">

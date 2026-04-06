@@ -123,18 +123,40 @@ export default function UserManagement() {
         <table className="min-w-full divide-y divide-gray-200">
           <thead className="bg-gray-50">
             <tr>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Email</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Role</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-              <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Actions</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider hidden sm:table-cell">Role</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider hidden md:table-cell">Status</th>
+              <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
             </tr>
           </thead>
           <tbody className="bg-white divide-y divide-gray-200">
             {users.map(user => (
-              <tr key={user.id}>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{user.email}</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                  <select value={user.role} onChange={(e) => handleUpdateRole(user.id, e.target.value)} className="border rounded p-1">
+              <tr key={user.id} className="hover:bg-gray-50 transition-colors">
+                <td className="px-6 py-4 whitespace-nowrap">
+                  <div className="text-sm font-medium text-gray-900 truncate max-w-[150px] sm:max-w-none">{user.email}</div>
+                  <div className="sm:hidden mt-1">
+                    <select 
+                      value={user.role} 
+                      onChange={(e) => handleUpdateRole(user.id, e.target.value)} 
+                      className="text-xs border rounded p-1 bg-gray-50"
+                    >
+                      <option value="staff">Staff</option>
+                      <option value="Inventory Manager">Inventory Manager</option>
+                      <option value="Production Lead">Production Lead</option>
+                      <option value="Shipper">Shipper</option>
+                      <option value="COO">COO</option>
+                      <option value="admin">Admin</option>
+                    </select>
+                  </div>
+                  <div className="md:hidden mt-2">
+                    <button onClick={() => handleToggleActive(user.id, user.active)} className={`flex items-center text-xs ${user.active ? 'text-green-600' : 'text-red-600'}`}>
+                      {user.active ? <UserCheck className="w-3.5 h-3.5 mr-1" /> : <UserX className="w-3.5 h-3.5 mr-1" />}
+                      {user.active ? 'Active' : 'Inactive'}
+                    </button>
+                  </div>
+                </td>
+                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 hidden sm:table-cell">
+                  <select value={user.role} onChange={(e) => handleUpdateRole(user.id, e.target.value)} className="border rounded p-1 text-sm">
                     <option value="staff">Staff</option>
                     <option value="Inventory Manager">Inventory Manager</option>
                     <option value="Production Lead">Production Lead</option>
@@ -143,19 +165,21 @@ export default function UserManagement() {
                     <option value="admin">Admin</option>
                   </select>
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                  <button onClick={() => handleToggleActive(user.id, user.active)} className={`flex items-center ${user.active ? 'text-green-600' : 'text-red-600'}`}>
+                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 hidden md:table-cell">
+                  <button onClick={() => handleToggleActive(user.id, user.active)} className={`flex items-center ${user.active ? 'text-green-600' : 'text-red-600'} hover:opacity-80 transition-opacity`}>
                     {user.active ? <UserCheck className="w-5 h-5 mr-1" /> : <UserX className="w-5 h-5 mr-1" />}
                     {user.active ? 'Active' : 'Inactive'}
                   </button>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                  <button onClick={() => handleSendPasswordReset(user.email)} className="text-blue-600 hover:text-blue-900 mr-3" title="Reset Password">
-                    <KeyRound className="w-5 h-5" />
-                  </button>
-                  <button onClick={() => handleDeleteUser(user.id)} className="text-red-600 hover:text-red-900" title="Delete User">
-                    <Trash2 className="w-5 h-5" />
-                  </button>
+                  <div className="flex items-center justify-end space-x-2">
+                    <button onClick={() => handleSendPasswordReset(user.email)} className="text-blue-600 hover:text-blue-900 p-2 rounded-full hover:bg-blue-50 transition-colors" title="Reset Password">
+                      <KeyRound className="w-5 h-5" />
+                    </button>
+                    <button onClick={() => handleDeleteUser(user.id)} className="text-red-600 hover:text-red-900 p-2 rounded-full hover:bg-red-50 transition-colors" title="Delete User">
+                      <Trash2 className="w-5 h-5" />
+                    </button>
+                  </div>
                 </td>
               </tr>
             ))}

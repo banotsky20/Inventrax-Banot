@@ -123,8 +123,7 @@ export default function AuditLogs() {
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date / Action</th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider hidden sm:table-cell">Entity</th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider hidden md:table-cell">Details</th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider hidden lg:table-cell">User ID</th>
@@ -133,31 +132,35 @@ export default function AuditLogs() {
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
               {loading ? (
-                <tr><td colSpan={6} className="px-6 py-4 text-center text-gray-500">Loading...</td></tr>
+                <tr><td colSpan={5} className="px-6 py-4 text-center text-gray-500">Loading...</td></tr>
               ) : filteredLogs.length === 0 ? (
-                <tr><td colSpan={6} className="px-6 py-4 text-center text-gray-500">No audit logs found.</td></tr>
+                <tr><td colSpan={5} className="px-6 py-4 text-center text-gray-500">No audit logs found.</td></tr>
               ) : (
                 filteredLogs.map((log) => (
-                  <tr key={log.id} className="hover:bg-gray-50">
+                  <tr key={log.id} className="hover:bg-gray-50 transition-colors">
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      {log.timestamp ? new Date(log.timestamp.toDate()).toLocaleString() : 'Pending...'}
-                      <div className="sm:hidden mt-1">
-                        <span className="font-medium text-gray-900">{log.entity_name}</span>
+                      <div className="font-medium text-gray-900">
+                        {log.timestamp ? new Date(log.timestamp.toDate()).toLocaleString() : 'Pending...'}
                       </div>
-                      <div className="md:hidden mt-1 text-xs text-gray-500 truncate max-w-[200px]">
+                      <div className="mt-1">
+                        <span className={`px-2 inline-flex text-[10px] leading-4 font-semibold rounded-full ${getActionColor(log.action)}`}>
+                          {log.action}
+                        </span>
+                      </div>
+                      <div className="sm:hidden mt-2">
+                        <span className="font-bold text-gray-900">{log.entity_name}</span>
+                        <span className="text-gray-400 text-xs ml-1">({log.entity_type})</span>
+                      </div>
+                      <div className="md:hidden mt-1 text-xs text-gray-500 line-clamp-2 max-w-[200px]">
                         {log.details}
                       </div>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm">
-                      <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${getActionColor(log.action)}`}>
-                        {log.action}
-                      </span>
-                    </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 hidden sm:table-cell">
-                      {log.entity_name} <span className="text-gray-400 text-xs">({log.entity_type})</span>
+                      <div>{log.entity_name}</div>
+                      <div className="text-gray-400 text-xs">{log.entity_type}</div>
                     </td>
                     <td className="px-6 py-4 text-sm text-gray-500 hidden md:table-cell">
-                      {log.details}
+                      <div className="max-w-xs truncate">{log.details}</div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 font-mono text-xs hidden lg:table-cell">
                       {log.user_id}
@@ -165,7 +168,7 @@ export default function AuditLogs() {
                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                       <button
                         onClick={() => { setLogToDelete(log.id); setShowDeleteModal(true); }}
-                        className="text-red-600 hover:text-red-900 p-2"
+                        className="text-red-600 hover:text-red-900 p-2 rounded-full hover:bg-red-50 transition-colors"
                         title="Delete Log"
                       >
                         <Trash2 className="w-5 h-5" />

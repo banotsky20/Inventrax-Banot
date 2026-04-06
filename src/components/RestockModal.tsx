@@ -62,33 +62,33 @@ export default function RestockModal({ isOpen, onClose, item, type }: RestockMod
 
   return (
     <div className="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center p-4 z-50">
-      <div className="bg-white rounded-lg max-w-md w-full p-6">
-        <h2 className="text-lg font-medium mb-4">Restock {item.name}</h2>
+      <div className="bg-white rounded-xl max-w-md w-full p-5 sm:p-6 shadow-2xl">
+        <h2 className="text-lg font-bold text-gray-900 mb-4">Restock {item.name}</h2>
         
         {error && (
-          <div className="mb-4 bg-red-50 p-3 rounded-md flex items-start">
-            <AlertCircle className="h-5 w-5 text-red-400 mr-2 mt-0.5" />
+          <div className="mb-4 bg-red-50 p-3 rounded-lg flex items-start border border-red-100">
+            <AlertCircle className="h-5 w-5 text-red-500 mr-2 shrink-0" />
             <p className="text-sm text-red-700">{error}</p>
           </div>
         )}
 
         <form onSubmit={handleRestock} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700">Quantity to Add ({item.unit})</label>
-            <input type="number" name="quantity" min="0.01" step="0.01" required className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+            <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Quantity to Add ({item.unit})</label>
+            <input type="number" name="quantity" min="0.01" step="0.01" required className="block w-full border border-gray-200 rounded-xl py-2.5 px-4 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700">Batch SKU (Optional)</label>
-            <input type="text" name="sku" placeholder="Leave blank for auto-generate" className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
-            <p className="mt-1 text-xs text-gray-500">If blank, system will auto-generate based on last batch.</p>
+            <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Batch SKU (Optional)</label>
+            <input type="text" name="sku" placeholder="Auto-generate" className="block w-full border border-gray-200 rounded-xl py-2.5 px-4 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" />
+            <p className="mt-1 text-[10px] text-gray-400 italic">Leave blank for auto-generation.</p>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700">Expiration Date (Optional)</label>
-            <input type="date" name="expiration_date" className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+            <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Expiration Date (Optional)</label>
+            <input type="date" name="expiration_date" className="block w-full border border-gray-200 rounded-xl py-2.5 px-4 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" />
           </div>
-          <div className="mt-5 sm:mt-6 flex space-x-3">
-            <button type="button" onClick={onClose} className="flex-1 bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50">Cancel</button>
-            <button type="submit" className="flex-1 bg-green-600 py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white hover:bg-green-700">Restock</button>
+          <div className="mt-6 flex flex-col sm:flex-row gap-3">
+            <button type="button" onClick={onClose} className="order-2 sm:order-1 flex-1 bg-gray-100 py-2.5 px-4 rounded-xl text-sm font-bold text-gray-700 hover:bg-gray-200 transition-colors">Cancel</button>
+            <button type="submit" className="order-1 sm:order-2 flex-1 bg-green-600 py-2.5 px-4 rounded-xl text-sm font-bold text-white hover:bg-green-700 shadow-lg shadow-green-600/20 transition-all">Restock</button>
           </div>
         </form>
       </div>
