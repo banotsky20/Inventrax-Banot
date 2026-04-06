@@ -215,51 +215,51 @@ export default function Dashboard() {
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="bg-white rounded-2xl p-4 sm:p-6 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center">
-            <div className="p-3 rounded-xl bg-red-50 text-red-600">
-              <Package className="h-6 w-6" />
+            <div className="p-2 sm:p-3 rounded-xl bg-red-50 text-red-600">
+              <Package className="h-5 w-5 sm:h-6 sm:w-6" />
             </div>
-            <div className="ml-4">
-              <p className="text-sm font-medium text-gray-500">Raw Materials</p>
-              <p className="text-2xl font-bold text-gray-900">{stats.rawMaterials}</p>
+            <div className="ml-3 sm:ml-4">
+              <p className="text-xs sm:text-sm font-medium text-gray-500">Raw Materials</p>
+              <p className="text-xl sm:text-2xl font-bold text-gray-900">{stats.rawMaterials}</p>
             </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+        <div className="bg-white rounded-2xl p-4 sm:p-6 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center">
-            <div className="p-3 rounded-xl bg-orange-50 text-orange-600">
-              <Boxes className="h-6 w-6" />
+            <div className="p-2 sm:p-3 rounded-xl bg-orange-50 text-orange-600">
+              <Boxes className="h-5 w-5 sm:h-6 sm:w-6" />
             </div>
-            <div className="ml-4">
-              <p className="text-sm font-medium text-gray-500">Finished Products</p>
-              <p className="text-2xl font-bold text-gray-900">{stats.finishedProducts}</p>
+            <div className="ml-3 sm:ml-4">
+              <p className="text-xs sm:text-sm font-medium text-gray-500">Finished Products</p>
+              <p className="text-xl sm:text-2xl font-bold text-gray-900">{stats.finishedProducts}</p>
             </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+        <div className="bg-white rounded-2xl p-4 sm:p-6 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center">
-            <div className="p-3 rounded-xl bg-yellow-50 text-yellow-600">
-              <Factory className="h-6 w-6" />
+            <div className="p-2 sm:p-3 rounded-xl bg-yellow-50 text-yellow-600">
+              <Factory className="h-5 w-5 sm:h-6 sm:w-6" />
             </div>
-            <div className="ml-4">
-              <p className="text-sm font-medium text-gray-500">Production Runs</p>
-              <p className="text-2xl font-bold text-gray-900">{stats.recentProduction}</p>
+            <div className="ml-3 sm:ml-4">
+              <p className="text-xs sm:text-sm font-medium text-gray-500">Production Runs</p>
+              <p className="text-xl sm:text-2xl font-bold text-gray-900">{stats.recentProduction}</p>
             </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+        <div className="bg-white rounded-2xl p-4 sm:p-6 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center">
-            <div className="p-3 rounded-xl bg-red-50 text-red-600">
-              <Truck className="h-6 w-6" />
+            <div className="p-2 sm:p-3 rounded-xl bg-red-50 text-red-600">
+              <Truck className="h-5 w-5 sm:h-6 sm:w-6" />
             </div>
-            <div className="ml-4">
-              <p className="text-sm font-medium text-gray-500">Shipments</p>
-              <p className="text-2xl font-bold text-gray-900">{stats.recentOutbound}</p>
+            <div className="ml-3 sm:ml-4">
+              <p className="text-xs sm:text-sm font-medium text-gray-500">Shipments</p>
+              <p className="text-xl sm:text-2xl font-bold text-gray-900">{stats.recentOutbound}</p>
             </div>
           </div>
         </div>
@@ -267,23 +267,23 @@ export default function Dashboard() {
 
       {/* AI Insights & Alerts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
-          <div className="flex items-center justify-between mb-6">
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 sm:p-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div className="flex items-center">
               <div className="p-2 rounded-lg bg-gradient-to-br from-red-600 to-yellow-500 text-white mr-4">
-                <Sparkles className="h-6 w-6" />
+                <Sparkles className="h-5 w-5 sm:h-6 sm:w-6" />
               </div>
-              <h2 className="text-xl font-display font-bold text-gray-900">AI Inventory Insights</h2>
+              <h2 className="text-lg sm:text-xl font-display font-bold text-gray-900">AI Inventory Insights</h2>
             </div>
             <button 
               onClick={generateAiInsights}
               disabled={loadingAi}
-              className="px-5 py-2.5 bg-gray-900 text-white text-sm font-semibold rounded-xl hover:bg-gray-800 disabled:opacity-50 transition-colors"
+              className="w-full sm:w-auto px-5 py-2.5 bg-gray-900 text-white text-sm font-semibold rounded-xl hover:bg-gray-800 disabled:opacity-50 transition-colors"
             >
               {loadingAi ? 'Analyzing...' : 'Generate Insights'}
             </button>
           </div>
-          <div className="bg-gray-50 rounded-xl p-6 text-gray-700 leading-relaxed">
+          <div className="bg-gray-50 rounded-xl p-4 sm:p-6 text-sm sm:text-base text-gray-700 leading-relaxed">
             {forecasting ? (
               <p>{forecasting}</p>
             ) : (
@@ -292,68 +292,70 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
-          <h2 className="text-xl font-display font-bold text-gray-900 mb-6 flex items-center">
-            <AlertTriangle className="h-6 w-6 text-red-500 mr-2" />
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 sm:p-8">
+          <h2 className="text-lg sm:text-xl font-display font-bold text-gray-900 mb-6 flex items-center">
+            <AlertTriangle className="h-5 w-5 sm:h-6 sm:w-6 text-red-500 mr-2" />
             Anomaly Alerts
           </h2>
           {alerts.length > 0 ? (
             <ul className="space-y-3">
               {alerts.map((alert, i) => (
-                <li key={i} className="bg-red-50 text-red-800 p-3 rounded-lg text-sm font-medium">
+                <li key={i} className="bg-red-50 text-red-800 p-3 rounded-lg text-xs sm:text-sm font-medium">
                   {alert}
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-gray-500 italic">No anomalies detected.</p>
+            <p className="text-gray-500 italic text-sm">No anomalies detected.</p>
           )}
         </div>
       </div>
 
       {/* Recent Activity */}
       <div className="bg-white shadow-sm border border-gray-100 rounded-2xl overflow-hidden">
-        <div className="px-8 py-6 border-b border-gray-100">
-          <h3 className="text-xl font-display font-bold text-gray-900">Recent Activity</h3>
+        <div className="px-4 sm:px-8 py-4 sm:py-6 border-b border-gray-100">
+          <h3 className="text-lg sm:text-xl font-display font-bold text-gray-900">Recent Activity</h3>
         </div>
         <div className="overflow-x-auto">
           <ul className="divide-y divide-gray-100">
             {recentLogs.length === 0 ? (
-              <li className="px-8 py-6 text-gray-500 text-center">No recent activity</li>
+              <li className="px-4 sm:px-8 py-6 text-gray-500 text-center text-sm">No recent activity</li>
             ) : (
               recentLogs.filter(log => userRole === 'admin' || userRole === 'COO' || log.performedBy === currentUser?.uid).map((log) => (
-                <li key={log.id} className={`px-8 py-5 hover:bg-gray-50 transition-colors ${log.status === 'voided' ? 'bg-red-50' : 'bg-white'}`}>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center">
+                <li key={log.id} className={`px-4 sm:px-8 py-4 sm:py-5 hover:bg-gray-50 transition-colors ${log.status === 'voided' ? 'bg-red-50' : 'bg-white'}`}>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex items-start sm:items-center">
                       {log.type === 'production' ? (
-                        <div className={`p-2 rounded-lg mr-4 ${log.status === 'voided' ? 'bg-red-100 text-red-600' : 'bg-green-50 text-green-600'}`}>
-                          <Factory className="h-5 w-5" />
+                        <div className={`p-2 rounded-lg mr-3 sm:mr-4 ${log.status === 'voided' ? 'bg-red-100 text-red-600' : 'bg-green-50 text-green-600'}`}>
+                          <Factory className="h-4 w-4 sm:h-5 sm:w-5" />
                         </div>
                       ) : (
-                        <div className={`p-2 rounded-lg mr-4 ${log.status === 'voided' ? 'bg-red-100 text-red-600' : 'bg-blue-50 text-blue-600'}`}>
-                          <Truck className="h-5 w-5" />
+                        <div className={`p-2 rounded-lg mr-3 sm:mr-4 ${log.status === 'voided' ? 'bg-red-100 text-red-600' : 'bg-blue-50 text-blue-600'}`}>
+                          <Truck className="h-4 w-4 sm:h-5 sm:w-5" />
                         </div>
                       )}
                       <div>
-                        <p className={`text-sm font-semibold ${log.status === 'voided' ? 'text-red-900 line-through' : 'text-gray-900'}`}>
+                        <p className={`text-xs sm:text-sm font-semibold ${log.status === 'voided' ? 'text-red-900 line-through' : 'text-gray-900'}`}>
                           {log.type === 'production' 
                             ? `Produced ${log.quantity_produced}x ${log.product_name || 'Product'}`
                             : `Shipped ${log.quantity}x ${log.item_name || 'Item'} to ${log.destination}`
                           }
                         </p>
-                        <p className="text-xs text-gray-500">
+                        <p className="text-[10px] sm:text-xs text-gray-500 mt-0.5">
                           {log.timestamp ? new Date(log.timestamp.toDate()).toLocaleString() : 'Just now'} 
-                          {log.performedBy && ` • By: ${log.performedBy}`}
-                          {log.status === 'voided' && log.voidedBy && ` • Voided By: ${log.voidedBy}`}
+                          <span className="hidden sm:inline">
+                            {log.performedBy && ` • By: ${log.performedBy}`}
+                            {log.status === 'voided' && log.voidedBy && ` • Voided By: ${log.voidedBy}`}
+                          </span>
                         </p>
                       </div>
                     </div>
                     {log.status !== 'voided' && (userRole === 'admin' || userRole === 'COO' || log.performedBy === currentUser?.uid) && (
                       <button
                         onClick={() => handleVoidAction(log.id, log.collectionName, log.performedBy)}
-                        className="flex items-center text-xs font-medium text-red-600 hover:text-red-800"
+                        className="self-end sm:self-auto flex items-center px-3 py-1.5 bg-red-50 text-[10px] sm:text-xs font-bold text-red-600 rounded-lg hover:bg-red-100"
                       >
-                        <XCircle className="h-4 w-4 mr-1" />
+                        <XCircle className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
                         Void
                       </button>
                     )}

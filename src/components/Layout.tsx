@@ -138,8 +138,8 @@ export default function Layout() {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col h-[calc(100vh-57px)] md:h-screen overflow-hidden bg-gray-50/50">
-        <div className="flex-1 overflow-y-auto p-6 md:p-10">
+      <main className="flex-1 flex flex-col min-h-0 bg-gray-50/50">
+        <div className="flex-1 overflow-y-auto p-4 md:p-10">
           <Outlet />
         </div>
       </main>
